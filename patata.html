@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PatataRank | El Ranking Definitivo de las Mejores Patatas Fritas de Comida Rápida</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#09090b',
+                            card: '#121215',
+                            border: 'rgba(255,255,255,0.08)',
+                            gold: '#f59e0b',
+                            amber: '#d97706',
+                            crimson: '#dc2626',
+                            red: '#ef4444'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Syne', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(18, 18, 21, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.15);
+        }
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-red-600 flex items-center justify-center text-black font-extrabold text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-extrabold text-2xl tracking-tight text-white leading-none">
+                        Patata<span class="text-amber-500">Rank</span>
+                    </span>
+                    <span class="text-[10px] uppercase tracking-widest text-zinc-400 font-semibold mt-1">Criterio Gastronómico 100% Real</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                <a href="#ranking" class="text-zinc-300 hover:text-amber-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-amber-500/70 text-xs"></i> Ranking 12 Cadenas
+                </a>
+                <a href="#finder" class="text-zinc-300 hover:text-amber-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500/70 text-xs"></i> Fry Matcher
+                </a>
+                <a href="#matrix" class="text-zinc-300 hover:text-amber-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-table-list text-amber-500/70 text-xs"></i> Comparativa
+                </a>
+                <a href="#analytics" class="text-zinc-300 hover:text-amber-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-chart-scatter text-amber-500/70 text-xs"></i> Analítica
+                </a>
+                <a href="#science" class="text-zinc-300 hover:text-amber-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-flask text-amber-500/70 text-xs"></i> Ciencia
+                </a>
+                <a href="#community" class="text-zinc-300 hover:text-amber-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-amber-500/70 text-xs"></i> Comunidad
+                </a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="#finder" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-zinc-950 font-bold text-sm transition-all shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye"></i> Encontrar mi Patata
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-zinc-800/80 text-zinc-300 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-zinc-950/95 px-4 pt-3 pb-6 space-y-3">
+            <a href="#ranking" class="block py-2 text-zinc-300 hover:text-amber-400 font-medium">Ranking 12 Cadenas</a>
+            <a href="#finder" class="block py-2 text-zinc-300 hover:text-amber-400 font-medium">Fry Matcher Quiz</a>
+            <a href="#matrix" class="block py-2 text-zinc-300 hover:text-amber-400 font-medium">Tabla Comparativa</a>
+            <a href="#analytics" class="block py-2 text-zinc-300 hover:text-amber-400 font-medium">Panel de Analítica</a>
+            <a href="#science" class="block py-2 text-zinc-300 hover:text-amber-400 font-medium">La Ciencia del Fritado</a>
+            <a href="#community" class="block py-2 text-zinc-300 hover:text-amber-400 font-medium">Reseñas de Usuarios</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION WITH DYNAMIC CAROUSEL SHOWCASE -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Background Orbs -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[400px] h-[400px] bg-red-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & Value Proposition -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        Análisis de Laboratorio & Guía 2026
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                        El Ranking Definitivo de las <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-red-500">Patatas Fritas</span> en España
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        Desmontamos el marketing de las 12 grandes cadenas de comida rápida. Analizamos crocancia mediante espectrometría acústica, retención térmica, variedades botánicas (Agria, Russet) y rendimiento por gramo.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
+                        <a href="#ranking" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-base transition-all shadow-lg shadow-amber-500/25 flex items-center gap-2">
+                            <i class="fa-solid fa-ranking-star"></i> Ver Top 12 Ranking
+                        </a>
+                        <a href="#science" class="px-6 py-3.5 rounded-xl glass-card text-white hover:bg-white/10 font-semibold text-base transition-all border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-microscope text-amber-400"></i> Metodología Científica
+                        </a>
+                    </div>
+
+                    <!-- Live Ticker Bar Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0 text-left">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white font-display">12</div>
+                            <div class="text-xs text-zinc-400 uppercase tracking-wider font-medium mt-0.5">Cadenas España</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-display">+4.800</div>
+                            <div class="text-xs text-zinc-400 uppercase tracking-wider font-medium mt-0.5">Catas Auditadas</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-display">100%</div>
+                            <div class="text-xs text-zinc-400 uppercase tracking-wider font-medium mt-0.5">Independiente</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Image Carousel Showcase -->
+                <div class="lg:col-span-5">
+                    <div class="relative glass-card rounded-2xl p-4 overflow-hidden border border-white/15 shadow-2xl">
+                        <!-- Badge Showcase Overlay -->
+                        <div class="absolute top-7 left-7 z-20 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950/80 backdrop-blur-md border border-white/10 text-xs font-bold text-amber-400">
+                            <i class="fa-solid fa-crown"></i> <span id="carouselBrandBadge">Five Guys (#1 Global)</span>
+                        </div>
+
+                        <!-- Carousel Frame -->
+                        <div class="relative h-72 sm:h-80 w-full rounded-xl overflow-hidden bg-zinc-900 group">
+                            <img id="heroCarouselImage" 
+                                 src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Patatas Fritas Destacadas"
+                                 class="w-full h-full object-cover transition-all duration-700 transform hover:scale-105"
+                                 onerror="handleImgError(this, 'Five Guys')">
+                            
+                            <!-- Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
+
+                            <!-- Image Info Overlay -->
+                            <div class="absolute bottom-4 left-4 right-4 z-10">
+                                <div class="text-xs text-amber-400 font-bold uppercase tracking-wider" id="carouselVariety">Variedad: Russet Burbank</div>
+                                <h3 class="text-xl font-extrabold text-white" id="carouselTitle">Corte Natural con Piel de Estilo Cajún</h3>
+                                <div class="flex items-center gap-3 mt-1 text-xs text-zinc-300">
+                                    <span><i class="fa-solid fa-fire text-amber-500"></i> Aceite de Maní</span>
+                                    <span>•</span>
+                                    <span><i class="fa-solid fa-drumstick-bite text-amber-500"></i> Doble Fritura</span>
+                                </div>
+                            </div>
+
+                            <!-- Prev/Next Controls -->
+                            <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-zinc-950/70 text-white flex items-center justify-center border border-white/10 hover:bg-amber-500 hover:text-black transition-all opacity-0 group-hover:opacity-100">
+                                <i class="fa-solid fa-chevron-left text-sm"></i>
+                            </button>
+                            <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-zinc-950/70 text-white flex items-center justify-center border border-white/10 hover:bg-amber-500 hover:text-black transition-all opacity-0 group-hover:opacity-100">
+                                <i class="fa-solid fa-chevron-right text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Carousel Indicators -->
+                        <div class="flex justify-center items-center gap-2 mt-4" id="carouselDots">
+                            <!-- Dots rendered via Javascript -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: INTERACTIVE FRY MATCHER (QUIZ) -->
+    <section id="finder" class="py-16 bg-zinc-950/80 border-y border-white/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-3 mb-10">
+                <span class="text-xs uppercase tracking-widest text-amber-400 font-bold"><i class="fa-solid fa-wand-magic-sparkles"></i> Algoritmo De Coincidencia</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Interactive Fry Matcher</h2>
+                <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">Responde 4 preguntas para encontrar la patata perfecta según tu gusto de sazón, presupuesto y nivel de crocancia deseado.</p>
+            </div>
+
+            <!-- Quiz Box -->
+            <div class="glass-panel p-6 sm:p-8 rounded-2xl border border-white/10 relative overflow-hidden">
+                <div id="quizContainer">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-zinc-800 h-2 rounded-full mb-8 overflow-hidden">
+                        <div id="quizProgressBar" class="bg-gradient-to-r from-amber-500 to-red-500 h-full w-1/4 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <div id="quizStep1" class="quiz-step space-y-6">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-black">1</span>
+                            ¿Qué textura de crocancia buscas en cada bocado?
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="selectQuizOption('crunch', 'extra')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Crocancia Extrema</div>
+                                <div class="text-xs text-zinc-400 mt-1">Capa exterior ultracrujiente tipo rebozado o doble fritura.</div>
+                            </button>
+                            <button onclick="selectQuizOption('crunch', 'balanced')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Equilibrada</div>
+                                <div class="text-xs text-zinc-400 mt-1">Doradas por fuera y puré suave en el interior.</div>
+                            </button>
+                            <button onclick="selectQuizOption('crunch', 'soft')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Tierna / Natural</div>
+                                <div class="text-xs text-zinc-400 mt-1">Estilo rústico casero, más blanda y con sabor a patata pura.</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div id="quizStep2" class="quiz-step hidden space-y-6">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-black">2</span>
+                            ¿Qué tipo de corte y grosor prefieres?
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="selectQuizOption('cut', 'thin')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Corte Delgado (Shoestring)</div>
+                                <div class="text-xs text-zinc-400 mt-1">Finitas, saladas y para comer de a puñados.</div>
+                            </button>
+                            <button onclick="selectQuizOption('cut', 'medium')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Corte Estándar (Gourmet/Gajo)</div>
+                                <div class="text-xs text-zinc-400 mt-1">Grosor medio con piel o especiado gajo.</div>
+                            </button>
+                            <button onclick="selectQuizOption('cut', 'thick')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Corte Grueso (Dippering)</div>
+                                <div class="text-xs text-zinc-400 mt-1">Patatas anchas ideales para untar en salsas potentes.</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div id="quizStep3" class="quiz-step hidden space-y-6">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-black">3</span>
+                            ¿Cuál es tu perfil de sazonado ideal?
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="selectQuizOption('seasoning', 'salt')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Solo Sal Marina</div>
+                                <div class="text-xs text-zinc-400 mt-1">El clásico atemporal sin aditivos extras.</div>
+                            </button>
+                            <button onclick="selectQuizOption('seasoning', 'cajun')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Especias Cajun / Pimienta</div>
+                                <div class="text-xs text-zinc-400 mt-1">Toque picante y aromático inolvidable.</div>
+                            </button>
+                            <button onclick="selectQuizOption('seasoning', 'herbs')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Hierbas / Cebolla / Queso</div>
+                                <div class="text-xs text-zinc-400 mt-1">Sabor intenso ahumado o rústico.</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div id="quizStep4" class="quiz-step hidden space-y-6">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-black">4</span>
+                            ¿Importa la relación cantidad / precio?
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="selectQuizOption('price', 'budget')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Máxima Economía (&lt; 2.00€ / 100g)</div>
+                                <div class="text-xs text-zinc-400 mt-1">Prioridad a raciones generosas al menor coste.</div>
+                            </button>
+                            <button onclick="selectQuizOption('price', 'premium')" class="p-4 rounded-xl border border-white/10 hover:border-amber-500/50 bg-zinc-900/50 text-left transition-all hover:bg-zinc-800/80 group">
+                                <div class="font-bold text-white group-hover:text-amber-400">Calidad Premium Premium</div>
+                                <div class="text-xs text-zinc-400 mt-1">No me importa pagar más por patata fresca de calidad.</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Display -->
+                    <div id="quizResult" class="hidden text-center py-6 space-y-6">
+                        <div class="inline-flex p-3 bg-amber-500/20 rounded-full text-amber-400 text-3xl mb-2">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white">¡Tu Patata Ideal Encontrada!</h3>
+                        
+                        <div class="glass-card max-w-md mx-auto p-6 rounded-2xl border border-amber-500/40 text-left space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <span class="text-2xl font-black text-amber-400" id="matchedChainName">Five Guys</span>
+                                <span class="px-3 py-1 bg-amber-500/20 text-amber-300 text-xs font-bold rounded-full border border-amber-500/30" id="matchScore">98% Coincidencia</span>
+                            </div>
+                            <p class="text-sm text-zinc-300 leading-relaxed" id="matchedChainDesc">Corte natural fresco hecho al momento con aceite de maní y sazón cajún irresistible.</p>
+                            <div class="flex justify-between text-xs text-zinc-400 pt-2">
+                                <span>Crocancia: <strong class="text-white" id="matchedCrunch">9.6/10</strong></span>
+                                <span>Precio/100g: <strong class="text-white" id="matchedPrice">2.45€</strong></span>
+                            </div>
+                        </div>
+
+                        <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-sm transition-all border border-white/10">
+                            <i class="fa-solid fa-rotate-left"></i> Repetir Test
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN SECTION: THE 12 CHAIN DETAILED RANKING CARDS -->
+    <section id="ranking" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header & Filter Bar -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Auditoría 2026</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Ranking de las 12 Cadenas</h2>
+                <p class="text-zinc-400 text-sm mt-1">Filtrado estricto por categoría y nota global ponderada.</p>
+            </div>
+
+            <!-- Tier Filters -->
+            <div class="flex flex-wrap gap-2 bg-zinc-900/80 p-1.5 rounded-xl border border-white/10" id="tierFilters">
+                <button onclick="filterTier('ALL')" class="tier-btn active px-4 py-2 rounded-lg text-xs font-bold transition-all bg-amber-500 text-black">Todas (12)</button>
+                <button onclick="filterTier('S')" class="tier-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-zinc-400 hover:text-white">Tier S (Top 3)</button>
+                <button onclick="filterTier('A')" class="tier-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-zinc-400 hover:text-white">Tier A</button>
+                <button onclick="filterTier('B')" class="tier-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-zinc-400 hover:text-white">Tier B</button>
+                <button onclick="filterTier('C')" class="tier-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-zinc-400 hover:text-white">Tier C</button>
+            </div>
+        </div>
+
+        <!-- Ranking Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rankingGrid">
+            <!-- Dynamically Rendered via JavaScript -->
+        </div>
+    </section>
+
+    <!-- INTERACTIVE COMPARISON MATRIX TABLE -->
+    <section id="matrix" class="py-20 bg-zinc-950/90 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Datos Cruzados</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-1">Matriz Comparativa Interactiva</h2>
+                    <p class="text-zinc-400 text-sm mt-1">Haz clic en los encabezados para ordenar según tu métrica prioritaria.</p>
+                </div>
+
+                <!-- Table Search -->
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+                    <input type="text" id="matrixSearch" placeholder="Buscar marca, patata, aceite..." onkeyup="filterMatrixTable()" class="w-full bg-zinc-900 border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition-colors">
+                </div>
+            </div>
+
+            <!-- Table Card Container -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-white/10">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-zinc-900/90 text-zinc-400 uppercase tracking-wider text-[11px] font-bold border-b border-white/10">
+                            <tr>
+                                <th class="py-4 px-4 cursor-pointer hover:text-white transition-colors" onclick="sortMatrixTable('name')">Cadena <i class="fa-solid fa-sort ml-1"></i></th>
+                                <th class="py-4 px-4 cursor-pointer hover:text-white transition-colors" onclick="sortMatrixTable('tier')">Tier <i class="fa-solid fa-sort ml-1"></i></th>
+                                <th class="py-4 px-4 cursor-pointer hover:text-white transition-colors" onclick="sortMatrixTable('price')">Precio / 100g <i class="fa-solid fa-sort ml-1"></i></th>
+                                <th class="py-4 px-4 cursor-pointer hover:text-white transition-colors" onclick="sortMatrixTable('crunch')">Crocancia <i class="fa-solid fa-sort ml-1"></i></th>
+                                <th class="py-4 px-4 cursor-pointer hover:text-white transition-colors" onclick="sortMatrixTable('heat')">Retención Calor <i class="fa-solid fa-sort ml-1"></i></th>
+                                <th class="py-4 px-4">Tipo Aceite</th>
+                                <th class="py-4 px-4">Variedad Patata</th>
+                                <th class="py-4 px-4 cursor-pointer hover:text-white transition-colors text-right" onclick="sortMatrixTable('score')">Nota Final <i class="fa-solid fa-sort ml-1"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixTableBody" class="divide-y divide-white/5">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ANALYTICS DASHBOARD (CHART.JS) -->
+    <section id="analytics" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Visualización de Datos</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Panel de Analítica Gastronómica</h2>
+            <p class="text-zinc-400 text-sm mt-2">Relación de métricas de laboratorio entre crujido acústico, curva térmica de enfriamiento y economía de compra.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Chart 1: Price Efficiency -->
+            <div class="glass-card p-6 rounded-2xl border border-white/10">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2">
+                        <i class="fa-solid fa-chart-column text-amber-500"></i> Precio estimado por cada 100 gramos (€)
+                    </h3>
+                    <span class="text-xs text-zinc-500">Valores Medios España 2026</span>
+                </div>
+                <div class="relative h-72 w-full">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Crunch vs Thermal Retention -->
+            <div class="glass-card p-6 rounded-2xl border border-white/10">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2">
+                        <i class="fa-solid fa-chart-scatter text-amber-500"></i> Crocancia vs Retención de Calor
+                    </h3>
+                    <span class="text-xs text-zinc-500">Cuadrante Superior Derecho = Calidad Top</span>
+                </div>
+                <div class="relative h-72 w-full">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TASTING SCIENCE (LA CIENCIA DE LA PATATA FRITA) -->
+    <section id="science" class="py-20 bg-zinc-950/80 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400"><i class="fa-solid fa-microscope"></i> Fundamentos Físico-Químicos</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">La Ciencia de la Patata Frita</h2>
+                <p class="text-zinc-400 text-sm mt-2">Factores técnicos que determinan la perfección organoléptica según nuestros ensayos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl font-bold border border-amber-500/20">
+                        <i class="fa-solid fa-temperature-arrow-up"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg">Doble Fritura Gradual</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Primera fase a 130°-140°C para gelatinizar los almidones del núcleo. Segunda fase rápida a 180°-190°C para evaporación superficial y reacción de Maillard.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl font-bold border border-amber-500/20">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg">Punto de Humo del Aceite</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        El uso de aceite de maní (peanut oil) o girasol alto oleico evita la degradación lipídica temprana, garantizando un sabor limpio sin retrogusto rancio.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl font-bold border border-amber-500/20">
+                        <i class="fa-solid fa-cubes-stacked"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg">Ratio Almidón / Agua</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Variedades como Russet Burbank o Agria poseen más de un 20% de materia seca, ideal para evitar la textura gomosa que genera el exceso de agua interior.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl font-bold border border-amber-500/20">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg">Vida Útil Térmica (15 Min)</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        La condensación dentro de bolsas de delivery degrada la corteza crujiente en menos de 12 minutos. Five Guys y Goiko usan bolsas de papel kraft microperforado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY REVIEWS SYSTEM -->
+    <section id="community" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12">
+            
+            <!-- Form Column -->
+            <div class="lg:col-span-5 space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Participación</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-1">Añade tu Valoración</h2>
+                    <p class="text-zinc-400 text-sm mt-1">¿Estás de acuerdo con nuestro Tier List? Publica tu experiencia reciente.</p>
+                </div>
+
+                <form id="reviewForm" onsubmit="submitReview(event)" class="glass-panel p-6 rounded-2xl border border-white/10 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 uppercase mb-1">Tu Nombre o Nickname</label>
+                        <input type="text" id="revName" required placeholder="Ej. Alex Catador" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 uppercase mb-1">Cadena de Comida Rápida</label>
+                        <select id="revChain" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <option value="Five Guys">Five Guys</option>
+                            <option value="Goiko">Goiko</option>
+                            <option value="Carl's Jr">Carl's Jr</option>
+                            <option value="McDonald's">McDonald's</option>
+                            <option value="Popeyes">Popeyes</option>
+                            <option value="Burger King">Burger King</option>
+                            <option value="KFC">KFC</option>
+                            <option value="Foster's Hollywood">Foster's Hollywood</option>
+                            <option value="Taco Bell">Taco Bell</option>
+                            <option value="Papa John's">Papa John's</option>
+                            <option value="VIPS">VIPS</option>
+                            <option value="Peggy Sue's">Peggy Sue's</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 uppercase mb-1">Puntuación (1 a 10)</label>
+                        <input type="number" id="revScore" min="1" max="10" step="0.1" value="8.5" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 uppercase mb-1">Comentario sobre la experiencia</label>
+                        <textarea id="revComment" rows="3" required placeholder="Punto de sal, temperatura al llegar, crujido..." class="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-zinc-950 font-bold text-sm transition-all shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Publicar Reseña Live
+                    </button>
+                </form>
+            </div>
+
+            <!-- Live Reviews Grid Column -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <h3 class="font-bold text-white text-lg">Últimas Valoraciones de Usuarios</h3>
+                    <span class="text-xs text-amber-400 font-semibold" id="reviewsCount">3 Reseñas Activas</span>
+                </div>
+
+                <div class="space-y-4" id="reviewsContainer">
+                    <!-- Dynamic user reviews inserted here -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-zinc-950 py-12 text-xs text-zinc-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-black font-extrabold text-sm">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg text-white">Patata<span class="text-amber-500">Rank</span></span>
+                    <p class="text-[11px] text-zinc-500">Proyecto de Auditoría Gastronómica de Comida Rápida en España.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 text-zinc-400">
+                <a href="#ranking" class="hover:text-amber-400 transition-colors">Ranking</a>
+                <a href="#finder" class="hover:text-amber-400 transition-colors">Matcher</a>
+                <a href="#matrix" class="hover:text-amber-400 transition-colors">Comparativa</a>
+                <a href="#analytics" class="hover:text-amber-400 transition-colors">Analítica</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://github.com" target="_blank" class="w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:border-amber-500 transition-all">
+                    <i class="fa-brands fa-github text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APP LOGIC -->
+    <script>
+        // MASTER DATA: 12 CHAINS IN SPAIN WITH ULTRA-RELIABLE PHOTO LINKS & SPECIFICATIONS
+        const chainsData = [
+            {
+                id: "fiveguys",
+                name: "Five Guys",
+                tier: "S",
+                score: 9.6,
+                price: "2.45€",
+                priceNum: 2.45,
+                oil: "Aceite de Maní 100%",
+                potato: "Russet Burbank (Idaho)",
+                crunchScore: 9.6,
+                heatScore: 9.2,
+                cut: "Corte Natural Medio con Piel",
+                seasoning: "Sal Marina o Estilo Cajun",
+                img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80",
+                badge: "Top #1 Insuperable",
+                pros: ["Corte fresco diario en tienda", "Fritura pura en aceite de maní", "Raciones extremadamente generosas"],
+                cons: ["Precio elevado por ración", "Se humedecen rápido en bolsa cerrada"],
+                votes: 1420
+            },
+            {
+                id: "goiko",
+                name: "Goiko",
+                tier: "S",
+                score: 9.3,
+                price: "2.30€",
+                priceNum: 2.30,
+                oil: "Girasol Alto Oleico",
+                potato: "Agria Española",
+                crunchScore: 9.1,
+                heatScore: 9.4,
+                cut: "Estilo Rústico con Piel",
+                seasoning: "Sazón Especial Goiko",
+                img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800&q=80",
+                badge: "Mejor Patata Rústica",
+                pros: ["Corte artesanal consistente", "Excelente sabor a patata pura", "Grandes salsas de acompañamiento"],
+                cons: ["Disponible mayormente como acompañante de burger"],
+                votes: 980
+            },
+            {
+                id: "carlsjr",
+                name: "Carl's Jr",
+                tier: "S",
+                score: 9.0,
+                price: "1.95€",
+                priceNum: 1.95,
+                oil: "Mezcla Vegetal Premium",
+                potato: "Russet Natural",
+                crunchScore: 9.4,
+                heatScore: 8.8,
+                cut: "CrissCut (Rejilla Espiral)",
+                seasoning: "Sazón Especiado",
+                img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80",
+                badge: "Rey del Corte Rejilla",
+                pros: ["Formato CrissCut ultra crujiente", "Mantiene la crocancia por más tiempo", "Muy bien sazonadas"],
+                cons: ["Pueden resultar un poco saladas para algunos"],
+                votes: 850
+            },
+            {
+                id: "mcdonalds",
+                name: "McDonald's",
+                tier: "A",
+                score: 8.5,
+                price: "1.65€",
+                priceNum: 1.65,
+                oil: "Girasol y Colza",
+                potato: "Shepody & Russet",
+                crunchScore: 8.8,
+                heatScore: 6.5,
+                cut: "Shoestring Delgado",
+                seasoning: "Sal Fina",
+                img: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80",
+                badge: "Icono Mundial",
+                pros: ["Textura inconfundible recién hechas", "Gusto adictivo salado", "Precio accesible"],
+                cons: ["Incomestibles a los 10 minutos de enfriarse", "Muy procesadas"],
+                votes: 2100
+            },
+            {
+                id: "popeyes",
+                name: "Popeyes",
+                tier: "A",
+                score: 8.4,
+                price: "1.75€",
+                priceNum: 1.75,
+                oil: "Vegetal Alto Oleico",
+                potato: "Kennebec Especiada",
+                crunchScore: 9.2,
+                heatScore: 8.2,
+                cut: "Corte Medio con Rebozado",
+                seasoning: "Especias Cajún Louisiana",
+                img: "https://images.unsplash.com/photo-1623238913973-21e45cced554?auto=format&fit=crop&w=800&q=80",
+                badge: "Sabor Cajún Intenso",
+                pros: ["Capa exterior fina ultracrujiente", "Sazón cajún aromático único"],
+                cons: ["Sabor a especia puede opacar la patata"],
+                votes: 620
+            },
+            {
+                id: "burgerking",
+                name: "Burger King",
+                tier: "A",
+                score: 7.9,
+                price: "1.60€",
+                priceNum: 1.60,
+                oil: "Girasol",
+                potato: "Innovator",
+                crunchScore: 7.8,
+                heatScore: 7.5,
+                cut: "Grosor Medio Estándar",
+                seasoning: "Sal Fina",
+                img: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=80",
+                badge: "Consistencia Clásica",
+                pros: ["Más grusas reteniendo más puré interior", "Buena opción de Patatas Supreme gajo"],
+                cons: ["A veces falta de dorante crujiente"],
+                votes: 1340
+            },
+            {
+                id: "kfc",
+                name: "KFC",
+                tier: "B",
+                score: 7.4,
+                price: "1.55€",
+                priceNum: 1.55,
+                oil: "Palma / Girasol",
+                potato: "Variedad Belga",
+                crunchScore: 7.2,
+                heatScore: 7.8,
+                cut: "Corte Ondulado (Crinkle Cut)",
+                seasoning: "Sal / Hierbas Coronel",
+                img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800&q=80",
+                badge: "Onduladas Clásicas",
+                pros: ["Corte ondulado ayuda a agarrar salsas", "Servidas muy calientes"],
+                cons: ["Textura harinosa si se enfrían"],
+                votes: 710
+            },
+            {
+                id: "fosters",
+                name: "Foster's Hollywood",
+                tier: "B",
+                score: 7.3,
+                price: "2.10€",
+                priceNum: 2.10,
+                oil: "Girasol",
+                potato: "Agria",
+                crunchScore: 7.0,
+                heatScore: 8.5,
+                cut: "Corte Estándar con Toppings",
+                seasoning: "Bacon & Queso Melt",
+                img: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80",
+                badge: "Bacon Cheese Fries",
+                pros: ["Emblemáticas patatas cargadas con queso fundido y salsa ranch"],
+                cons: ["Las patatas base solas son corrientes"],
+                votes: 890
+            },
+            {
+                id: "tacobell",
+                name: "Taco Bell",
+                tier: "B",
+                score: 7.1,
+                price: "1.50€",
+                priceNum: 1.50,
+                oil: "Vegetal",
+                potato: "Russet Procesada",
+                crunchScore: 7.5,
+                heatScore: 7.0,
+                cut: "Gajo Mexicano (Fries)",
+                seasoning: "Sazón Tacos / Queso",
+                img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80",
+                badge: "Sazón Tex-Mex",
+                pros: ["Salsa de queso caliente incluida", "Especia suave muy sabrosa"],
+                cons: ["Ración pequeña", "Tienden a ablandarse rápido"],
+                votes: 540
+            },
+            {
+                id: "papajohns",
+                name: "Papa John's",
+                tier: "C",
+                score: 6.8,
+                price: "1.80€",
+                priceNum: 1.80,
+                oil: "Vegetal Mezcla",
+                potato: "Gajo Horneada / Frita",
+                crunchScore: 6.2,
+                heatScore: 8.0,
+                cut: "Gajo Grueso (Wedges)",
+                seasoning: "Ajo y Especias Italianas",
+                img: "https://images.unsplash.com/photo-1623238913973-21e45cced554?auto=format&fit=crop&w=800&q=80",
+                badge: "Estilo Wedge Ajo",
+                pros: ["Acompañadas de salsa de mantequilla de ajo", "Buen grosor interior"],
+                cons: ["Textura horneada más que frita crujiente"],
+                votes: 410
+            },
+            {
+                id: "vips",
+                name: "VIPS",
+                tier: "C",
+                score: 6.5,
+                price: "2.15€",
+                priceNum: 2.15,
+                oil: "Girasol",
+                potato: "Kennebec",
+                crunchScore: 6.0,
+                heatScore: 7.2,
+                cut: "Corte Bastón Tradicional",
+                seasoning: "Sal",
+                img: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=80",
+                badge: "Cafetería Clásica",
+                pros: ["Ración generosa estilo restaurante casual"],
+                cons: ["Falta de crujiente exterior característico"],
+                votes: 380
+            },
+            {
+                id: "peggysues",
+                name: "Peggy Sue's",
+                tier: "C",
+                score: 6.2,
+                price: "2.20€",
+                priceNum: 2.20,
+                oil: "Girasol",
+                potato: "Monalisa",
+                crunchScore: 5.8,
+                heatScore: 6.8,
+                cut: "Curly Fries (Rizadas)",
+                seasoning: "Paprika & Cebolla",
+                img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80",
+                badge: "Estilo Diner 50s",
+                pros: ["Formato rizado divertido"],
+                cons: ["A menudo aceitosas en exceso"],
+                votes: 290
+            }
+        ];
+
+        // USER REVIEWS INITIAL SEED
+        let userReviews = [
+            {
+                name: "Carlos M. (Madrid)",
+                chain: "Five Guys",
+                score: "10/10",
+                comment: "Isuperable la ración de cajún. Te llenan el vaso y echan dos puñados extra en la bolsa de papel. Crujientes por fuera y puré puro por dentro.",
+                date: "Hace 2 horas",
+                likes: 24
+            },
+            {
+                name: "Laura G. (Valencia)",
+                chain: "Goiko",
+                score: "9.2/10",
+                comment: "Las patatas rústicas con salsa mayo-goiko son otro nivel. Se nota que usan patata agria de buena calidad y no masa reconstituida.",
+                date: "Hace 5 horas",
+                likes: 18
+            },
+            {
+                name: "David P. (Sevilla)",
+                chain: "Popeyes",
+                score: "8.8/10",
+                comment: "El rebozado fino que llevan las patatas de Popeyes las mantiene crujientes incluso 20 minutos después en delivery. Gran descubrimiento.",
+                date: "Ayer",
+                likes: 11
+            }
+        ];
+
+        // IMAGE ERROR HANDLER (SVG FALLBACK CARD)
+        function handleImgError(imgElement, brandName) {
+            imgElement.onerror = null; // Prevent infinite loop
+            const parent = imgElement.parentElement;
+            
+            // Generate elegant dark SVG fallback
+            const svgFallback = `
+                <div class="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-950 to-black flex flex-col items-center justify-center p-6 text-center border border-white/10">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-french-fries"></i>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-amber-500 font-bold">PatataRank Shot</span>
+                    <h4 class="text-base font-extrabold text-white mt-1">${brandName || 'Patatas Fritas'}</h4>
+                    <p class="text-[11px] text-zinc-500 mt-1">Cata e Inspección de Laboratorio</p>
+                </div>
+            `;
+            parent.innerHTML = svgFallback;
+        }
+
+        // HERO CAROUSEL STATE & LOGIC
+        let currentSlide = 0;
+        const carouselChains = chainsData.slice(0, 5); // Top 5 chains in carousel
+
+        function initCarousel() {
+            const dotsContainer = document.getElementById('carouselDots');
+            dotsContainer.innerHTML = '';
+            carouselChains.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all ${idx === 0 ? 'bg-amber-500 w-6' : 'bg-zinc-700 hover:bg-zinc-500'}`;
+                dot.onclick = () => goToSlide(idx);
+                dotsContainer.appendChild(dot);
+            });
+            updateSlide();
+        }
+
+        function updateSlide() {
+            const data = carouselChains[currentSlide];
+            const img = document.getElementById('heroCarouselImage');
+            
+            // Fade effect
+            img.style.opacity = '0.3';
+            setTimeout(() => {
+                img.src = data.img;
+                img.alt = data.name;
+                document.getElementById('carouselBrandBadge').innerText = `${data.name} (${data.badge})`;
+                document.getElementById('carouselTitle').innerText = `${data.cut} - Tier ${data.tier}`;
+                document.getElementById('carouselVariety').innerText = `Variedad: ${data.potato}`;
+                img.style.opacity = '1';
+            }, 200);
+
+            // Update dot styles
+            const dots = document.getElementById('carouselDots').children;
+            Array.from(dots).forEach((dot, idx) => {
+                dot.className = `h-2.5 rounded-full transition-all ${idx === currentSlide ? 'bg-amber-500 w-6' : 'bg-zinc-700 hover:bg-zinc-500 w-2.5'}`;
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % carouselChains.length;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + carouselChains.length) % carouselChains.length;
+            updateSlide();
+        }
+
+        // RENDER RANKING CARDS
+        function renderRankingCards(filter = 'ALL') {
+            const grid = document.getElementById('rankingGrid');
+            grid.innerHTML = '';
+
+            const filtered = chainsData.filter(c => filter === 'ALL' || c.tier === filter);
+
+            filtered.forEach((chain) => {
+                const card = document.createElement('div');
+                card.className = "glass-card rounded-2xl overflow-hidden border border-white/10 flex flex-col justify-between group";
+
+                // Tier Badge color
+                let tierBg = 'bg-amber-500 text-black';
+                if(chain.tier === 'A') tierBg = 'bg-emerald-500 text-black';
+                if(chain.tier === 'B') tierBg = 'bg-blue-500 text-white';
+                if(chain.tier === 'C') tierBg = 'bg-zinc-700 text-white';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Card Header Image -->
+                        <div class="relative h-48 w-full overflow-hidden bg-zinc-900">
+                            <img src="${chain.img}" alt="${chain.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="handleImgError(this, '${chain.name}')">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent"></div>
+                            
+                            <!-- Badges Overlay -->
+                            <div class="absolute top-3 left-3 flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg ${tierBg} font-black text-xs shadow-md">Tier ${chain.tier}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-zinc-950/80 backdrop-blur-md border border-white/10 text-amber-400 font-bold text-xs">${chain.badge}</span>
+                            </div>
+
+                            <div class="absolute bottom-3 right-3 bg-zinc-950/90 border border-amber-500/30 px-3 py-1 rounded-xl text-center">
+                                <span class="text-xs text-zinc-400 font-medium block text-[10px] uppercase">Nota Global</span>
+                                <span class="text-lg font-black text-amber-400 leading-none">${chain.score}</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Body Content -->
+                        <div class="p-6 space-y-4">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-white group-hover:text-amber-400 transition-colors">${chain.name}</h3>
+                                <p class="text-xs text-zinc-400 mt-0.5"><i class="fa-solid fa-seedling text-amber-500/80 mr-1"></i> ${chain.potato} • ${chain.oil}</p>
+                            </div>
+
+                            <!-- Metrics Bars -->
+                            <div class="space-y-2 pt-1">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-zinc-400">Crocancia Acústica</span>
+                                        <span class="text-amber-400">${chain.crunchScore} / 10</span>
+                                    </div>
+                                    <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-amber-500 h-full rounded-full" style="width: ${chain.crunchScore * 10}%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-zinc-400">Retención Térmica</span>
+                                        <span class="text-amber-400">${chain.heatScore} / 10</span>
+                                    </div>
+                                    <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-red-500 h-full rounded-full" style="width: ${chain.heatScore * 10}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pros & Cons -->
+                            <div class="space-y-2 pt-2 border-t border-white/10 text-xs">
+                                <div class="text-emerald-400 font-semibold flex items-start gap-1.5">
+                                    <i class="fa-solid fa-circle-check mt-0.5 text-xs"></i>
+                                    <span>${chain.pros.join(' • ')}</span>
+                                </div>
+                                <div class="text-red-400/90 font-medium flex items-start gap-1.5">
+                                    <i class="fa-solid fa-circle-xmark mt-0.5 text-xs"></i>
+                                    <span>${chain.cons.join(' • ')}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-6 py-4 bg-zinc-900/60 border-t border-white/5 flex items-center justify-between text-xs">
+                        <div>
+                            <span class="text-zinc-500 block text-[10px] uppercase font-semibold">Precio / 100g</span>
+                            <span class="text-white font-bold text-sm">${chain.price}</span>
+                        </div>
+                        <button onclick="upvoteChain('${chain.id}')" class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-amber-500 hover:text-black border border-white/10 text-zinc-300 font-bold transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-thumbs-up text-xs"></i>
+                            <span id="votes-${chain.id}">${chain.votes}</span>
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // TIER FILTER BUTTON ACTIVE TOGGLE
+        function filterTier(tier) {
+            document.querySelectorAll('.tier-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-black', 'active');
+                btn.classList.add('text-zinc-400');
+            });
+            event.target.classList.add('bg-amber-500', 'text-black', 'active');
+            event.target.classList.remove('text-zinc-400');
+            renderRankingCards(tier);
+        }
+
+        // UPVOTE COUNTER FUNCTION
+        function upvoteChain(id) {
+            const item = chainsData.find(c => c.id === id);
+            if(item) {
+                item.votes++;
+                document.getElementById(`votes-${id}`).innerText = item.votes;
+            }
+        }
+
+        // COMPARISON MATRIX TABLE LOGIC
+        let currentSortCol = 'score';
+        let sortAsc = false;
+
+        function renderMatrixTable(data = chainsData) {
+            const tbody = document.getElementById('matrixTableBody');
+            tbody.innerHTML = '';
+
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-zinc-900/50 transition-colors";
+
+                let tierBg = 'text-amber-400 bg-amber-500/10 border-amber-500/30';
+                if(item.tier === 'A') tierBg = 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
+                if(item.tier === 'B') tierBg = 'text-blue-400 bg-blue-500/10 border-blue-500/30';
+                if(item.tier === 'C') tierBg = 'text-zinc-400 bg-zinc-700/10 border-zinc-600/30';
+
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-bold text-white flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-md bg-zinc-800 flex items-center justify-center text-xs text-amber-400 font-black">${item.name.charAt(0)}</div>
+                        ${item.name}
+                    </td>
+                    <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded border text-[10px] font-extrabold ${tierBg}">Tier ${item.tier}</span></td>
+                    <td class="py-3.5 px-4 text-zinc-300 font-medium">${item.price}</td>
+                    <td class="py-3.5 px-4"><span class="text-amber-400 font-bold">${item.crunchScore}</span> / 10</td>
+                    <td class="py-3.5 px-4"><span class="text-red-400 font-bold">${item.heatScore}</span> / 10</td>
+                    <td class="py-3.5 px-4 text-zinc-400 text-xs">${item.oil}</td>
+                    <td class="py-3.5 px-4 text-zinc-400 text-xs">${item.potato}</td>
+                    <td class="py-3.5 px-4 text-right font-black text-amber-400 text-base">${item.score}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function sortMatrixTable(col) {
+            if(currentSortCol === col) {
+                sortAsc = !sortAsc;
+            } else {
+                currentSortCol = col;
+                sortAsc = false;
+            }
+
+            const sorted = [...chainsData].sort((a, b) => {
+                let valA = a[col];
+                let valB = b[col];
+
+                if(col === 'price') { valA = a.priceNum; valB = b.priceNum; }
+                if(col === 'crunch') { valA = a.crunchScore; valB = b.crunchScore; }
+                if(col === 'heat') { valA = a.heatScore; valB = b.heatScore; }
+
+                if(valA < valB) return sortAsc ? -1 : 1;
+                if(valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            renderMatrixTable(sorted);
+        }
+
+        function filterMatrixTable() {
+            const query = document.getElementById('matrixSearch').value.toLowerCase();
+            const filtered = chainsData.filter(c => 
+                c.name.toLowerCase().includes(query) ||
+                c.potato.toLowerCase().includes(query) ||
+                c.oil.toLowerCase().includes(query)
+            );
+            renderMatrixTable(filtered);
+        }
+
+        // FRY MATCHER QUIZ LOGIC
+        const quizAnswers = {};
+
+        function selectQuizOption(key, val) {
+            quizAnswers[key] = val;
+            
+            if(key === 'crunch') {
+                document.getElementById('quizStep1').classList.add('hidden');
+                document.getElementById('quizStep2').classList.remove('hidden');
+                document.getElementById('quizProgressBar').style.width = '50%';
+            } else if(key === 'cut') {
+                document.getElementById('quizStep2').classList.add('hidden');
+                document.getElementById('quizStep3').classList.remove('hidden');
+                document.getElementById('quizProgressBar').style.width = '75%';
+            } else if(key === 'seasoning') {
+                document.getElementById('quizStep3').classList.add('hidden');
+                document.getElementById('quizStep4').classList.remove('hidden');
+                document.getElementById('quizProgressBar').style.width = '100%';
+            } else if(key === 'price') {
+                document.getElementById('quizStep4').classList.add('hidden');
+                calculateQuizResult();
+            }
+        }
+
+        function calculateQuizResult() {
+            // Find best matching chain based on selections
+            let matched = chainsData[0]; // Default Five Guys
+            if(quizAnswers.seasoning === 'cajun') matched = chainsData.find(c => c.id === 'popeyes') || chainsData[0];
+            else if(quizAnswers.cut === 'thin') matched = chainsData.find(c => c.id === 'mcdonalds') || chainsData[0];
+            else if(quizAnswers.price === 'budget') matched = chainsData.find(c => c.id === 'burgerking') || chainsData[0];
+            else if(quizAnswers.crunch === 'soft') matched = chainsData.find(c => c.id === 'goiko') || chainsData[0];
+
+            document.getElementById('quizResult').classList.remove('hidden');
+            document.getElementById('matchedChainName').innerText = matched.name;
+            document.getElementById('matchedChainDesc').innerText = `${matched.badge}: ${matched.cut} con variedad de patata ${matched.potato} frita en ${matched.oil}.`;
+            document.getElementById('matchedCrunch').innerText = `${matched.crunchScore}/10`;
+            document.getElementById('matchedPrice').innerText = matched.price;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quizResult').classList.add('hidden');
+            document.getElementById('quizStep1').classList.remove('hidden');
+            document.getElementById('quizProgressBar').style.width = '25%';
+        }
+
+        // COMMUNITY REVIEWS SUBMISSION
+        function renderReviews() {
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = '';
+
+            userReviews.forEach((rev, idx) => {
+                const card = document.createElement('div');
+                card.className = "glass-card p-5 rounded-2xl border border-white/10 space-y-2";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 font-black text-xs flex items-center justify-center border border-amber-500/30">
+                                ${rev.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-xs">${rev.name}</h4>
+                                <span class="text-[10px] text-zinc-500">${rev.date} • Evaluó <strong class="text-amber-400">${rev.chain}</strong></span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 font-extrabold text-xs border border-amber-500/20">${rev.score}</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 leading-relaxed pt-1">"${rev.comment}"</p>
+                    <div class="flex justify-end pt-1">
+                        <button onclick="likeReview(${idx})" class="text-[11px] text-zinc-400 hover:text-amber-400 transition-colors flex items-center gap-1">
+                            <i class="fa-regular fa-heart"></i> Utile (${rev.likes})
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('reviewsCount').innerText = `${userReviews.length} Reseñas Activas`;
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('revName').value;
+            const chain = document.getElementById('revChain').value;
+            const score = document.getElementById('revScore').value + '/10';
+            const comment = document.getElementById('revComment').value;
+
+            userReviews.unshift({
+                name: name + " (Verificado)",
+                chain: chain,
+                score: score,
+                comment: comment,
+                date: "Ahora mismo",
+                likes: 0
+            });
+
+            renderReviews();
+            document.getElementById('reviewForm').reset();
+        }
+
+        function likeReview(idx) {
+            userReviews[idx].likes++;
+            renderReviews();
+        }
+
+        // CHARTS.JS ANALYTICS INITIALIZATION
+        function initCharts() {
+            // Price Chart (Bar Chart)
+            const priceCtx = document.getElementById('priceChart').getContext('2d');
+            new Chart(priceCtx, {
+                type: 'bar',
+                data: {
+                    labels: chainsData.map(c => c.name),
+                    datasets: [{
+                        label: 'Precio por 100g (€)',
+                        data: chainsData.map(c => c.priceNum),
+                        backgroundColor: 'rgba(245, 158, 11, 0.7)',
+                        borderColor: '#f59e0b',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#a1a1aa', font: { size: 10 } }, grid: { display: false } },
+                        y: { ticks: { color: '#a1a1aa', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+
+            // Scatter Chart (Crunch vs Heat)
+            const scatterCtx = document.getElementById('scatterChart').getContext('2d');
+            new Chart(scatterCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Cadenas Auditadas',
+                        data: chainsData.map(c => ({ x: c.crunchScore, y: c.heatScore, name: c.name })),
+                        backgroundColor: '#ef4444',
+                        borderColor: '#f59e0b',
+                        pointRadius: 7,
+                        pointHoverRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    const point = ctx.raw;
+                                    return `${point.name}: Crocancia ${point.x}, Retención ${point.y}`;
+                                }
+                            }
+                        },
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { 
+                            title: { display: true, text: 'Puntuación de Crocancia (1-10)', color: '#a1a1aa', font: { size: 11 } },
+                            ticks: { color: '#a1a1aa' }, 
+                            grid: { color: 'rgba(255,255,255,0.05)' } 
+                        },
+                        y: { 
+                            title: { display: true, text: 'Retención de Calor (1-10)', color: '#a1a1aa', font: { size: 11 } },
+                            ticks: { color: '#a1a1aa' }, 
+                            grid: { color: 'rgba(255,255,255,0.05)' } 
+                        }
+                    }
+                }
+            });
+        }
+
+        // MOBILE MENU TOGGLE
+        document.getElementById('mobileMenuBtn').onclick = function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        };
+
+        // ON WINDOW LOAD INITIALIZATION
+        window.onload = function() {
+            initCarousel();
+            renderRankingCards();
+            renderMatrixTable();
+            renderReviews();
+            initCharts();
+
+            // Auto-advance carousel every 5s
+            setInterval(() => {
+                nextSlide();
+            }, 5000);
+        };
+    </script>
+</body>
+</html>
